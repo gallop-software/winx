@@ -1,6 +1,6 @@
 {
   "name": "winx",
-  "version": "1.0.7",
+  "version": "2.0.0",
   "private": true,
   "description": "A headless WordPress publication in Next.js: keep writing in WordPress, and give readers a fast site with comments, a newsletter and full-text search.",
   "homepage": "https://winx.gallop.software",
