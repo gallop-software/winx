@@ -7,7 +7,6 @@ import { accentFont } from '@/fonts/accent'
 import type { Metadata } from 'next'
 import SmoothScroll from '@/hooks/smooth-scroll'
 import LoginDialog from '@/components/login'
-import IframeHeight from '@/hooks/use-iframe-height'
 import PageView from '@/hooks/page-view'
 import FlowTrace from '@/hooks/flow-trace'
 import {
@@ -70,7 +69,6 @@ export default function RootLayout({
         <div>{children}</div>
         <SmoothScroll />
         <LoginDialog />
-        <IframeHeight />
         <PageView />
         <FlowTrace />
       </body>

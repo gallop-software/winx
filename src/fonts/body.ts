@@ -22,4 +22,7 @@ export const bodyFont = localFont({
     { path: '../../_fonts/inter/Inter_18pt-BlackItalic.woff2', weight: '900', style: 'italic' },
   ],
   display: 'swap',
+  // Only the files a page draws with are fetched. Preloading sends every one
+  // listed here to every visitor before the page's own pictures.
+  preload: false,
 })

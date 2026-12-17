@@ -58,7 +58,7 @@ A new visit starts after `visitIdleMinutes` with nothing done, or when the visit
 
 The same link pressed again within 5 seconds is one conversion. Paths, titles and labels are cut to what the server keeps before sending.
 
-The visit goes out by `sendBeacon` as `text/plain`, so it is not lost when a phone link opens the dialer. Paths in `ignoredPaths` (`/api`, `/block`) are never traced.
+The visit goes out by `sendBeacon` as `text/plain`, so it is not lost when a phone link opens the dialer. Paths in `ignoredPaths` (`/api`) are never traced.
 
 ## What the server adds
 

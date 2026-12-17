@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17
+
+- Structured data is in the HTML of every page, so crawlers that never run JavaScript read it too
+- Phones are offered the smaller file of the site's own images
+- Fonts are no longer preloaded: a page fetches the files it uses, not every one
+- The block demo pages (`/block/*`), `npm run blocks` and the iframe height hook are removed
+- New README; the deployment and setup reference moved to `_scripts/setup-guide.md`
+
 ## 2025-04-28
 
 - Update template to Tailwind CSS v4.1.4

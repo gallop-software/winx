@@ -7,7 +7,6 @@ Winx is a Next.js template for writers, journalists, and content creators built 
 | File | Regenerate With | Triggered By |
 |---|---|---|
 | `_data/_pages.json` | `npm run pages` | Adding/removing page routes |
-| `src/app/(demo)/block/[[...slug]]/_block-index.ts` | `npm run blocks` | Block additions/removals |
 | `_fonts/` | — | Font source files (do not edit) |
 
 ## Build Commands
@@ -17,7 +16,6 @@ Winx is a Next.js template for writers, journalists, and content creators built 
 | `npm run dev` | Development server |
 | `npm run build` | Production build (auto-runs npm run pages) |
 | `npm run pages` | Regenerate page route metadata for the page sitemap and search |
-| `npm run blocks` | Regenerate block index for /block demo previews |
 | `npm run lint` | ESLint check (run after edits) |
 | `npm run ts` | TypeScript check |
 | `npm run check` | lint + ts combined |
@@ -28,7 +26,7 @@ Winx is a Next.js template for writers, journalists, and content creators built 
 
 ## Setup & Operations
 
-The full walkthrough for people is the README's **Setup Guide**. What an AI working here needs to know:
+The full walkthrough is `_scripts/setup-guide.md`. What an AI working here needs to know:
 
 - **Cloudflare only.** Posts (the content index), likes, shares, subscribers, campaigns, analytics and FlowTrace live in D1 (`DB`); pages and comments are cached in KV (`POST_CACHE`); email goes through Cloudflare Email Sending (`EMAIL`); delivery events arrive on a queue; FlowTrace's jobs run on a cron. All are bindings in `wrangler.jsonc`, used from inside the Worker (`worker.ts`). The site does not run on Vercel or a plain Node host.
 - **First run on a machine:** `npm install`, `cp .env.local.sample .env.local` (set `NEXT_PUBLIC_WORDPRESS_URL`, `GALLOP_WP_API_KEY`), `npm run db:migrate:local`, start the dev server, log in as a WordPress administrator, press **Rebuild**. Without `GALLOP_WP_API_KEY` there is no login and no admin toolbar; without a Rebuild there are no posts.
@@ -249,6 +247,13 @@ All colors use semantic tokens defined in `src/styles/tailwind.css` `@theme`:
 - `Button` - props: `href`, `variant`, `icon`, `iconPlacement`, `margin`, `dark` (dark prop flips light/dark variant class sets (render-time boolean, not CSS dark mode))
 - `Icon` (Iconify icon wrapper. Always include sizing class (w-5 h-5))
 - `Image` - props: `size` (Always use size prop ('small'|'medium'|'large'|'full'). Uses getStudioImage() from src/utils/studio-helpers.ts)
+
+## Search and AI Discovery
+
+- **Structured data is in the HTML of every page**, put there by `PageWrapper` in a plain `<script>`. Never `next/script` for it: that adds it only after JavaScript runs, and many crawlers never run any.
+- **Never mark up a rating or review** the site does not show, and never invent one.
+- One `h1` a page, a title of about 60 characters, a description of about 155, and `alt` text on every image that says something.
+- Fonts are not preloaded (`preload: false`): a page fetches only the files it draws with.
 
 ## State Management
 

@@ -19,7 +19,6 @@ const ROOT_DIR = path.resolve(__dirname, '..')
 const APP_DIR = path.join(ROOT_DIR, 'src/app')
 const OUTPUT_FILE = path.join(ROOT_DIR, '_data/_pages.json')
 
-const BLOCKED_ROUTE_GROUPS = ['(demo)']
 const EXCLUDED_FOLDERS = [
   'api',
   'post', // Posts are handled separately
@@ -107,7 +106,6 @@ function main() {
   for (const entry of fs.readdirSync(APP_DIR, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue
     if (!(entry.name.startsWith('(') && entry.name.endsWith(')'))) continue
-    if (BLOCKED_ROUTE_GROUPS.includes(entry.name)) continue
     scanRouteGroup(path.join(APP_DIR, entry.name), out)
   }
 

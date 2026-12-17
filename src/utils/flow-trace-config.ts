@@ -24,7 +24,7 @@ export const flowTraceConfig = {
   // What a person gets until they choose in FlowTrace's Email settings.
   defaultEmailMode: 'instant' as FtEmailMode,
   // Paths that are never traced.
-  ignoredPaths: ['/api', '/block'],
+  ignoredPaths: ['/api'],
   conversionLabels: {
     form: 'Contact form sent',
     newsletter: 'Newsletter sign-up',

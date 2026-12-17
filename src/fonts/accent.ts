@@ -8,4 +8,7 @@ export const accentFont = localFont({
       style: 'normal',
     },
   ],
+  // Only the files a page draws with are fetched. Preloading sends every one
+  // listed here to every visitor before the page's own pictures.
+  preload: false,
 })

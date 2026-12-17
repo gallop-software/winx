@@ -2,7 +2,7 @@
   "name": "winx",
   "version": "1.0.7",
   "private": true,
-  "description": "Founder Notes \u2014 an independent publication for startup founders, with essays on product strategy, fundraising, hiring, and the day-to-day work of building an early-stage company.",
+  "description": "A headless WordPress publication in Next.js: keep writing in WordPress, and give readers a fast site with comments, a newsletter and full-text search.",
   "homepage": "https://winx.gallop.software",
   "author": {
     "name": "Gallop",
@@ -36,7 +36,6 @@
     "audit": "gallop audit",
     "audit:strict": "gallop audit --strict",
     "audit:json": "gallop audit --json",
-    "blocks": "node _scripts/generate-block-index.mjs",
     "pages": "node _scripts/generate-page-metadata.mjs",
     "cf:setup": "cp -n .env.production.sample .env.production 2>/dev/null; echo 'Edit .env.production, then run: npm run cf:secrets (push secrets) and deploy'",
     "cf:build": "npm run pages && opennextjs-cloudflare build",

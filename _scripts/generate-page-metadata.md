@@ -17,7 +17,7 @@ Runs automatically as part of `npm run build` and `npm run cf:build`.
 
 ## What It Does
 
-1. **Walks the route groups** — reads every parentheses folder directly under `src/app/`, skipping `(demo)`
+1. **Walks the route groups** — reads every parentheses folder directly under `src/app/`
 2. **Collects page routes** — records each folder containing a `page.tsx`, plus the route group's own `page.tsx` as the home page. Dynamic segments (`[slug]`), nested route groups, `api/`, and `post/` are skipped
 3. **Reads last-modified times** — takes each `page.tsx` file's mtime as the route's `modified` date
 4. **Reads the title and description** — takes the strings each `page.tsx` assigns to `const title` and `const description`. A page that sets them some other way has none

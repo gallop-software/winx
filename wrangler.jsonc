@@ -64,7 +64,7 @@
   // Cloudflare Email Sending publishes these to the queue, which is subscribed
   // to the sending domain's events, and worker.ts writes them to the campaign
   // reports. Create and subscribe the queue once, before the first deploy:
-  // see "Marketing email" in README.md.
+  // see "Marketing email" in _scripts/setup-guide.md.
   "queues": {
     "consumers": [
       {

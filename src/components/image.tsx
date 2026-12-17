@@ -102,6 +102,19 @@ export function Image({
     resolvedWidth = 'auto'
   }
 
+  // A phone is offered the 700 pixel file. Media makes it beside the large one.
+  const smaller =
+    !srcSet && effectiveSize === 'large'
+      ? getStudioImage(src, 'medium')
+      : undefined
+  const responsive =
+    smaller && studioImage && smaller.width < studioImage.width
+      ? {
+          srcSet: `${smaller.url} ${smaller.width}w, ${studioImage.url} ${studioImage.width}w`,
+          sizes: sizes || (lazy ? 'auto, 100vw' : '100vw'),
+        }
+      : { ...(srcSet ? { srcSet } : {}), ...(sizes ? { sizes } : {}) }
+
   // Determine media link href
   let mediaLinkHref: string | null = null
   let isMediaLink = false
@@ -133,6 +146,8 @@ export function Image({
 
   const imgTag = (
     <img
+      // Before `src`, so that a browser never starts on the larger file first.
+      {...responsive}
       src={resolvedSrc}
       alt={alt}
       title={title}
@@ -141,8 +156,6 @@ export function Image({
       loading={lazy ? 'lazy' : 'eager'}
       style={aspectRatioStyle}
       className={imgClasses}
-      {...(srcSet ? { srcSet } : {})}
-      {...(sizes ? { sizes } : {})}
     />
   )
 
